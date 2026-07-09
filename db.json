@@ -1,0 +1,39 @@
+{
+  "products": [
+    {
+      "id": 1,
+      "name": "Wireless Headphones",
+      "price": 99.99,
+      "category": "Electronics",
+      "inStock": true
+    },
+    {
+      "id": 2,
+      "name": "Ergonomic Office Chair",
+      "price": 189.5,
+      "category": "Furniture",
+      "inStock": true
+    },
+    {
+      "id": 3,
+      "name": "Running Shoes",
+      "price": 75,
+      "category": "Apparel",
+      "inStock": false
+    }
+  ],
+  "users": [
+    {
+      "id": 1,
+      "name": "Alice Smith",
+      "email": "alice@example.com",
+      "role": "admin"
+    },
+    {
+      "id": 2,
+      "name": "Bob Johnson",
+      "email": "bob@example.com",
+      "role": "user"
+    }
+  ]
+}

@@ -501,10 +501,40 @@ function App() {
                     setProvider(prov);
                     if (prov === 'gemini') setModel('gemini-2.5-flash');
                     else if (prov === 'openai') setModel('gpt-4o-mini');
+                    else if (prov === 'anthropic') setModel('claude-3-5-sonnet-latest');
+                    else if (prov === 'groq') setModel('llama-3.3-70b-versatile');
+                    else if (prov === 'together') setModel('meta-llama/Llama-3-70b-chat-hf');
+                    else if (prov === 'mistral') setModel('mistral-small-latest');
+                    else if (prov === 'cohere') setModel('command-r-plus');
+                    else if (prov === 'deepseek') setModel('deepseek-chat');
+                    else if (prov === 'perplexity') setModel('sonar-reasoning');
+                    else if (prov === 'openrouter') setModel('meta-llama/llama-3-8b-instruct:free');
+                    else if (prov === 'huggingface') setModel('meta-llama/Meta-Llama-3-8B-Instruct');
+                    else if (prov === 'fireworks') setModel('accounts/fireworks/models/llama-v3-8b-instruct');
+                    else if (prov === 'novita') setModel('meta-llama/llama-3-8b-instruct');
+                    else if (prov === 'anyscale') setModel('meta-llama/Llama-3-70b-chat');
+                    else if (prov === 'octoai') setModel('meta-llama-3-70b-instruct');
+                    else if (prov === 'lepton') setModel('llama3-8b');
+                    else if (prov === 'deepinfra') setModel('meta-llama/Meta-Llama-3-70B-Instruct');
                   }}
                 >
                   <option value="gemini">Google Gemini</option>
                   <option value="openai">OpenAI (ChatGPT)</option>
+                  <option value="anthropic">Anthropic (Claude)</option>
+                  <option value="groq">Groq</option>
+                  <option value="together">Together AI</option>
+                  <option value="mistral">Mistral AI</option>
+                  <option value="cohere">Cohere</option>
+                  <option value="deepseek">DeepSeek</option>
+                  <option value="perplexity">Perplexity AI</option>
+                  <option value="openrouter">OpenRouter</option>
+                  <option value="huggingface">Hugging Face</option>
+                  <option value="fireworks">Fireworks AI</option>
+                  <option value="novita">Novita AI</option>
+                  <option value="anyscale">Anyscale</option>
+                  <option value="octoai">OctoAI</option>
+                  <option value="lepton">Lepton AI</option>
+                  <option value="deepinfra">DeepInfra</option>
                 </select>
               </div>
 

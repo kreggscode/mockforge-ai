@@ -302,7 +302,7 @@ app.post('/api/db', (req, res) => {
   res.json({ success: true, keys: Object.keys(mockDatabase) });
 });
 
-// Generate mock schema using Gemini API
+// Generate mock schema using Gemini, OpenAI, Claude, or any of the 17 providers
 app.post('/api/generate', async (req, res) => {
   const { prompt, apiKey, provider, model } = req.body;
   if (!prompt || !apiKey) {
@@ -326,6 +326,25 @@ Rules:
 
   const fullPrompt = `${systemInstructions}\n\nUser Prompt Description:\n${prompt}`;
 
+  // Mapping of OpenAI-compatible endpoints
+  const openAiCompatibleProviders = {
+    openai: 'https://api.openai.com/v1/chat/completions',
+    groq: 'https://api.groq.com/openai/v1/chat/completions',
+    together: 'https://api.together.xyz/v1/chat/completions',
+    mistral: 'https://api.mistral.ai/v1/chat/completions',
+    cohere: 'https://api.cohere.ai/v1/chat/completions',
+    deepseek: 'https://api.deepseek.com/v1/chat/completions',
+    perplexity: 'https://api.perplexity.ai/chat/completions',
+    openrouter: 'https://openrouter.ai/api/v1/chat/completions',
+    huggingface: 'https://api-inference.huggingface.co/v1/chat/completions',
+    fireworks: 'https://api.fireworks.ai/inference/v1/chat/completions',
+    novita: 'https://api.novita.ai/v3/openai/chat/completions',
+    anyscale: 'https://api.endpoints.anyscale.com/v1/chat/completions',
+    octoai: 'https://text.octoai.run/v1/chat/completions',
+    lepton: 'https://api.lepton.ai/v1/chat/completions',
+    deepinfra: 'https://api.deepinfra.com/v1/openai/chat/completions'
+  };
+
   try {
     let resultText = '';
 
@@ -347,8 +366,30 @@ Rules:
       const data = await response.json();
       resultText = data.candidates[0].content.parts[0].text;
     } 
-    else if (selectedProvider === 'openai') {
-      const response = await fetch('https://api.openai.com/v1/chat/completions', {
+    else if (selectedProvider === 'anthropic') {
+      const response = await fetch('https://api.anthropic.com/v1/messages', {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+          'x-api-key': apiKey,
+          'anthropic-version': '2023-06-01'
+        },
+        body: JSON.stringify({
+          model: selectedModel,
+          max_tokens: 4000,
+          messages: [{ role: 'user', content: fullPrompt }]
+        })
+      });
+      if (!response.ok) {
+        const err = await response.json();
+        throw new Error(err.error?.message || 'Anthropic API Error');
+      }
+      const data = await response.json();
+      resultText = data.content[0].text;
+    } 
+    else if (openAiCompatibleProviders[selectedProvider]) {
+      const endpointUrl = openAiCompatibleProviders[selectedProvider];
+      const response = await fetch(endpointUrl, {
         method: 'POST',
         headers: {
           'Content-Type': 'application/json',
@@ -359,13 +400,20 @@ Rules:
           messages: [{ role: 'user', content: fullPrompt }]
         })
       });
+
       if (!response.ok) {
-        const err = await response.json();
-        throw new Error(err.error?.message || 'OpenAI API Error');
+        let errMessage = `${selectedProvider.toUpperCase()} API Error`;
+        try {
+          const err = await response.json();
+          errMessage = err.error?.message || err.error || JSON.stringify(err);
+        } catch (e) {
+          errMessage = `API error status: ${response.status}`;
+        }
+        throw new Error(errMessage);
       }
       const data = await response.json();
       resultText = data.choices[0].message.content;
-    }
+    } 
     else {
       throw new Error(`Provider ${selectedProvider} not supported for generation.`);
     }
